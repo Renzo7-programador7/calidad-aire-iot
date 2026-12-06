@@ -4,6 +4,7 @@ import sqlite3
 import pandas as pd
 import streamlit as st
 from openai import OpenAI
+from calidad import nivel
 
 DB = os.getenv("DB_PATH", "/data/aire.db")
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
@@ -22,14 +23,6 @@ def leer(n=200):
         return pd.DataFrame()
 
 
-def nivel(pm25):
-    if pm25 <= 25:
-        return "🟢 Bueno"
-    if pm25 <= 50:
-        return "🟡 Moderado"
-    if pm25 <= 75:
-        return "🟠 Alto"
-    return "🔴 Muy alto"
 
 
 @st.fragment(run_every=3)
