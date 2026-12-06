@@ -12,3 +12,27 @@ services:
       - MQTT_HOST=mosquitto
     depends_on:
       - mosquitto
+
+  backend:
+    build: ./backend
+    environment:
+      - MQTT_HOST=mosquitto
+      - DB_PATH=/data/aire.db
+    volumes:
+      - datos:/data
+    depends_on:
+      - mosquitto
+
+  dashboard:
+    build: ./dashboard
+    environment:
+      - DB_PATH=/data/aire.db
+    volumes:
+      - datos:/data
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  datos:
