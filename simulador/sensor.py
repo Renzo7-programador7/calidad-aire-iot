@@ -24,7 +24,7 @@ client.loop_start()
 pm25 = 25.0
 
 while True:
-    pm25 = max(5.0, min(200.0, pm25 + random.uniform(-6, 8)))
+    pm25 = max(5.0, min(150.0, pm25 + 0.08 * (35 - pm25) + random.uniform(-6, 7)))
     dato = {
         "sensor": "sensor1",
         "zona": "Lima Norte",
