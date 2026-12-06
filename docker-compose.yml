@@ -25,6 +25,8 @@ services:
 
   dashboard:
     build: ./dashboard
+    env_file:
+      - .env
     environment:
       - DB_PATH=/data/aire.db
     volumes:
